@@ -8,46 +8,54 @@
 *{box-sizing:border-box}
 body{background:#0a0a0a;color:white;font-family:sans-serif;margin:0;padding:0 14px 90px}
 .top{position:sticky;top:0;background:#0a0a0a;padding:12px 0 8px;z-index:10}
-.logo{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:900}
+.logo{display:flex;gap:8px;font-size:24px;font-weight:900}
 .logo span{color:#b6ff00}
 .logo small{font-size:11px;background:#b6ff00;color:black;padding:3px 7px;border-radius:20px;font-weight:800;margin-left:auto}
 .userbar{background:#151515;border:1px solid #222;border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center;margin-top:10px}
-.userbar input{flex:1;background:#1a1a1a;border:1px solid #2a2a2a;color:white;padding:10px;border-radius:10px}
+.userbar input{flex:1;background:#1a1a1a;border:1px solid #2a2a2a;color:white;padding:10px;border-radius:10px;min-width:0}
 .userbar button{background:#b6ff00;border:none;padding:10px 12px;border-radius:10px;font-weight:800;color:black}
-.search{display:flex;gap:8px;margin:12px 0}
-.search input{flex:1;background:#1a1a1a;border:1px solid #2a2a2a;color:white;padding:13px;border-radius:12px;outline:none}
-.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:5px}
+.search input{width:100%;background:#1a1a1a;border:1px solid #2a2a2a;color:white;padding:13px;border-radius:12px;outline:none;margin:12px 0}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
 .cats button{white-space:nowrap;background:#1a1a1a;color:#ccc;border:1px solid #2a2a2a;padding:8px 14px;border-radius:20px}
 .cats button.active{background:#b6ff00;color:black;font-weight:800}
-h2{font-size:18px}
-h2 b{color:#b6ff00}
+.catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.catgrid button{background:#151515;border:1px solid #222;color:white;border-radius:14px;padding:10px 4px;font-size:12px}
+.catgrid button.active{background:#b6ff00;color:black;font-weight:800}
+h2{font-size:18px} h2 b{color:#b6ff00}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{background:#151515;border:1px solid #222;border-radius:16px;overflow:hidden;padding-bottom:10px;position:relative;cursor:pointer}
 .card img{width:100%;height:140px;object-fit:cover}
 .card .pad{padding:8px 10px}
 .card h3{margin:0;font-size:14px}
 .card p{margin:4px 0;color:#888;font-size:12px}
-.price{color:#b6ff00;font-weight:900;font-size:15px}
-.favbtn{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);border:none;width:32px;height:32px;border-radius:50%;font-size:16px;z-index:2}
+.price{color:#b6ff00;font-weight:900}
+.favbtn{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);border:none;width:32px;height:32px;border-radius:50%;z-index:2}
+.booked{position:absolute;top:8px;left:8px;background:#ff3b30;color:white;font-size:11px;padding:4px 8px;border-radius:20px;font-weight:800;z-index:2}
 .addbox{background:#151515;border:1px dashed #333;border-radius:16px;padding:12px;margin-top:14px}
 .addbox input,.addbox select,.addbox textarea{width:100%;background:#1a1a1a;border:1px solid #2a2a2a;color:white;padding:11px;border-radius:10px;margin-bottom:8px}
-.addbox button{width:100%;background:#b6ff00;color:black;padding:12px;border:none;border-radius:12px;font-weight:900;font-size:15px}
-.card .actions{display:flex;gap:5px;padding:0 10px;margin-top:6px}
-.card .actions button{flex:1;padding:7px;border-radius:8px;border:none;font-size:12px;font-weight:700}
-.wa{background:#b6ff00;color:black}
-.del{background:#2a2a2a;color:#ff6b6b}
+.addbox button{width:100%;background:#b6ff00;color:black;padding:12px;border:none;border-radius:12px;font-weight:900}
+.row{display:flex;gap:5px;padding:0 10px;margin-top:6px}
+.row button{flex:1;padding:7px;border-radius:8px;border:none;font-size:12px;font-weight:700}
+.wa{background:#b6ff00;color:black}.del{background:#2a2a2a;color:#ff6b6b}
 .empty{text-align:center;color:#777;padding:30px 0}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #222;display:flex;justify-content:space-around;padding:12px 0;font-size:12px}
 .nav b{color:#b6ff00}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:99;display:none;overflow-y:auto;padding:16px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:99;display:none;overflow-y:auto;padding:14px}
 .modal.open{display:block}
 .modalBox{background:#151515;border-radius:18px;overflow:hidden;padding-bottom:14px}
-.modalBox img{width:100%;max-height:320px;object-fit:cover}
+.modalBox img{width:100%;max-height:300px;object-fit:cover}
 .modalBox .pad{padding:14px}
 .modalBox .pad p{color:#aaa;line-height:1.5}
 .close{float:right;background:#2a2a2a;color:white;border:none;padding:8px 12px;border-radius:10px}
-.bigbtn{width:100%;background:#b6ff00;color:black;padding:13px;border:none;border-radius:12px;font-weight:900;margin-top:10px}
-.badge{display:inline-block;background:#222;padding:5px 10px;border-radius:20px;font-size:12px;margin-right:5px}
+.bigbtn{width:100%;background:#b6ff00;color:black;padding:13px;border:none;border-radius:12px;font-weight:900;margin-top:8px}
+.badge{display:inline-block;background:#222;padding:5px 10px;border-radius:20px;font-size:12px;margin-right:5px;margin-bottom:5px}
+.chatbox{background:#0a0a0a;border:1px solid #222;border-radius:12px;padding:10px;margin-top:12px}
+.msg{background:#1a1a1a;padding:8px 10px;border-radius:10px;margin-bottom:6px;font-size:13px}
+.msg b{color:#b6ff00}
+.chatIn{display:flex;gap:6px;margin-top:8px}
+.chatIn input{flex:1;background:#1a1a1a;border:1px solid #2a2a2a;color:white;padding:10px;border-radius:10px}
+.chatIn button{background:#b6ff00;border:none;padding:10px 14px;border-radius:10px;font-weight:800}
+label{font-size:12px;color:#888;display:block;margin:4px 0}
 </style>
 </head>
 <body>
@@ -55,76 +63,77 @@ h2 b{color:#b6ff00}
 <div class="logo">EL <span>BAZAR</span> <small>● ONLINE</small></div>
 <div class="userbar" id="userbar"></div>
 <div class="search"><input id="search" placeholder="🔍 Тауар іздеу..." oninput="show()"></div>
-<div class="cats" id="cats">
-<button class="active" onclick="setCat('all',this)">Барлығы</button>
-<button onclick="setCat('fav',this)">⭐ Таңдаулы</button>
-<button onclick="setCat('cheap',this)">Арзан</button>
-<button onclick="setCat('exp',this)">Қымбат</button>
+<div class="catgrid" id="catgrid"></div>
+<div class="cats">
+<button class="active" onclick="setSort('new',this)">Жаңа</button>
+<button onclick="setSort('cheap',this)">Арзан</button>
+<button onclick="setSort('exp',this)">Қымбат</button>
+<button onclick="setSort('fav',this)">⭐ Таңдаулы</button>
 </div>
 </div>
-
 <h2>Жаңа <b>тауарлар</b></h2>
 <div id="list"></div>
-
 <div class="addbox">
 <h3 style="margin:0 0 10px">+ Тауар қосу</h3>
 <input id="name" placeholder="Тауар аты *">
 <input id="price" type="number" placeholder="Бағасы ₸ *">
+<select id="cat"><option>📱 Телефон</option><option>🚗 Көлік</option><option>🏠 Үй / Жиһаз</option><option>👕 Киім</option><option>💻 Техника</option><option>🎮 Ойын</option><option>🧸 Басқа</option></select>
 <select id="city"><option>Атырау</option><option>Алматы</option><option>Астана</option><option>Ақтау</option><option>Шымкент</option><option>Орал</option><option>Ақтөбе</option><option>Басқа қала</option></select>
 <select id="cond"><option>Жаңа</option><option>Жақсы күйде</option><option>Қолданылған</option></select>
-<textarea id="desc" placeholder="Сипаттама: кемшілігі, комплекті, неге сатасың..."></textarea>
+<textarea id="desc" placeholder="Сипаттама..."></textarea>
+<label>🚚 Жеткізу</label>
+<select id="delivery"><option value="Жеткізу жоқ">Жеткізу жоқ</option><option value="Атырау ішінде 1000₸">Атырау ішінде 1000₸</option><option value="Атырау ішінде тегін">Атырау ішінде тегін</option><option value="Қалааралық келісеміз">Қалааралық келісеміз</option></select>
 <input id="phone" placeholder="WhatsApp 8707...">
-<input id="photo" type="file" accept="image/*">
+<label>📸 Фото — 4-5 сурет таңдауға болады</label>
+<input id="photo" type="file" accept="image/*" multiple>
 <button onclick="add()">САТУҒА ҚОЮ 🚀</button>
 </div>
 <div class="nav"><span><b>🏠 Басты</b></span><span>⭐ Таңдаулы</span><span>💬 Чат</span><span>👤 Профиль</span></div>
-
 <div class="modal" id="modal"><div class="modalBox" id="modalBox"></div></div>
-
 <script>
 let items=JSON.parse(localStorage.getItem('bazar_taza')||'[]');
 let favs=JSON.parse(localStorage.getItem('favs_taza')||'[]');
 let user=JSON.parse(localStorage.getItem('bazar_user')||'null');
-let curCat='all';
-function save(){localStorage.setItem('bazar_taza',JSON.stringify(items));localStorage.setItem('favs_taza',JSON.stringify(favs));}
-function renderUser(){
-let el=document.getElementById('userbar');
-if(user){el.innerHTML=`👤 <b>${user.name}</b> <span style="color:#888;font-size:12px">${user.phone}</span><button onclick="logout()" style="background:#2a2a2a;color:white;margin-left:auto">Шығу</button>`;}
-else{el.innerHTML=`<input id="uname" placeholder="Атың"><input id="uphone" placeholder="Телефон 8707..."><button onclick="register()">Тіркелу</button>`;}
-}
-function register(){
-let n=document.getElementById('uname').value, p=document.getElementById('uphone').value;
-if(!n||!p) return alert('Атың мен телефоныңды жаз!');
-user={name:n,phone:p};localStorage.setItem('bazar_user',JSON.stringify(user));renderUser();alert('Тіркелдің! Енді тауар қоса аласың ✅');
-}
+let chats=JSON.parse(localStorage.getItem('bazar_chats')||'{}');
+let curCat='Барлығы', curSort='new';
+let cats=['Барлығы','📱 Телефон','🚗 Көлік','🏠 Үй / Жиһаз','👕 Киім','💻 Техника','🎮 Ойын','🧸 Басқа'];
+function save(){localStorage.setItem('bazar_taza',JSON.stringify(items));localStorage.setItem('favs_taza',JSON.stringify(favs));localStorage.setItem('bazar_chats',JSON.stringify(chats));}
+function renderCats(){document.getElementById('catgrid').innerHTML=cats.map(c=>`<button class="${c==curCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('');}
+function setCat(c){curCat=c;renderCats();show();}
+function setSort(s,el){curSort=s;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));el.classList.add('active');show();}
+function renderUser(){let el=document.getElementById('userbar');if(user){el.innerHTML=`👤 <b>${user.name}</b> <span style="color:#888;font-size:12px">${user.phone}</span><button onclick="logout()" style="background:#2a2a2a;color:white;margin-left:auto">Шығу</button>`;}else{el.innerHTML=`<input id="uname" placeholder="Атың"><input id="uphone" placeholder="Телефон 8707..."><button onclick="register()">Тіркелу</button>`;}}
+function register(){let n=document.getElementById('uname').value,p=document.getElementById('uphone').value;if(!n||!p) return alert('Атың мен телефоныңды жаз!');user={name:n,phone:p};localStorage.setItem('bazar_user',JSON.stringify(user));renderUser();alert('Тіркелдің ✅');}
 function logout(){user=null;localStorage.removeItem('bazar_user');renderUser();}
-function setCat(c,el){curCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));el.classList.add('active');show();}
 function add(){
-if(!user) return alert('Алдымен жоғарыда тіркел! 👆');
-let n=document.getElementById('name').value, p=document.getElementById('price').value, ph=document.getElementById('phone').value||user.phone, city=document.getElementById('city').value, cond=document.getElementById('cond').value, desc=document.getElementById('desc').value;
-let f=document.getElementById('photo').files[0];
+if(!user) return alert('Алдымен тіркел! 👆');
+let n=document.getElementById('name').value,p=document.getElementById('price').value,ph=document.getElementById('phone').value||user.phone,cat=document.getElementById('cat').value,city=document.getElementById('city').value,cond=document.getElementById('cond').value,desc=document.getElementById('desc').value,delivery=document.getElementById('delivery').value;
+let files=[...document.getElementById('photo').files];
 if(!n||!p) return alert('Аты мен бағасын жаз!');
-let obj={n,p,ph,city,cond,desc,seller:user.name,sellerPhone:user.phone,date:new Date().toLocaleDateString('kk-KZ'),id:Date.now()};
-let r=new FileReader();
-r.onload=e=>{obj.img=e.target.result;items.unshift(obj);save();show();clearAdd();};
-if(f) r.readAsDataURL(f); else {obj.img='';items.unshift(obj);save();show();clearAdd();}
+let obj={n,p,ph,cat,city,cond,desc,delivery,seller:user.name,date:new Date().toLocaleDateString('kk-KZ'),id:Date.now(),booked:false,imgs:[]};
+if(files.length==0){items.unshift(obj);save();show();clearAdd();return;}
+let done=0;files.slice(0,5).forEach(f=>{let r=new FileReader();r.onload=e=>{obj.imgs.push(e.target.result);done++;if(done==Math.min(files.length,5)){items.unshift(obj);save();show();clearAdd();}};r.readAsDataURL(f);});
 }
 function clearAdd(){['name','price','desc','phone'].forEach(id=>document.getElementById(id).value='');}
 function del(id){if(confirm('Өшіресің бе?')){items=items.filter(x=>x.id!=id);save();show();}}
 function toggleFav(e,id){e.stopPropagation();if(favs.includes(id)) favs=favs.filter(x=>x!=id); else favs.push(id); save();show();}
+function toggleBook(id){let x=items.find(i=>i.id==id);x.booked=!x.booked;save();show();openDetail(id);}
+function sendMsg(id){if(!user) return alert('Чатқа жазу үшін тіркел!');let inp=document.getElementById('chatInput');if(!inp.value) return;if(!chats[id]) chats[id]=[];chats[id].push({from:user.name,text:inp.value,time:new Date().toLocaleTimeString('kk-KZ',{hour:'2-digit',minute:'2-digit'})});save();openDetail(id);}
 function openDetail(id){
 let x=items.find(i=>i.id==id); if(!x) return;
+let msgs=(chats[id]||[]).map(m=>`<div class="msg"><b>${m.from}</b> <span style="color:#888;font-size:11px">${m.time}</span><br>${m.text}</div>`).join('')||'<p style="color:#888">Әлі хат жоқ. Бірінші болып жаз!</p>';
+let imgs=x.imgs&&x.imgs.length?x.imgs.map(im=>`<img src="${im}">`).join(''):(x.img?`<img src="${x.img}">`:`<div style="height:200px;background:#222;display:flex;align-items:center;justify-content:center;font-size:50px">📦</div>`);
 document.getElementById('modalBox').innerHTML=`
-${x.img?`<img src="${x.img}">`:`<div style="height:200px;background:#222;display:flex;align-items:center;justify-content:center;font-size:50px">📦</div>`}
+${imgs}
 <div class="pad">
 <button class="close" onclick="closeModal()">✕ Жабу</button>
-<h2>${x.n}</h2><div class="price" style="font-size:22px">${x.p} ₸</div>
-<div style="margin:10px 0"><span class="badge">📍 ${x.city||'Атырау'}</span><span class="badge">✨ ${x.cond||'Жаңа'}</span><span class="badge">📅 ${x.date||''}</span></div>
-<p><b style="color:white">Сипаттама:</b><br>${x.desc||'Сипаттама жазылмаған'}</p>
-<div style="background:#1a1a1a;padding:12px;border-radius:12px;margin-top:10px">
-<b>👤 Сатушы: ${x.seller||'Белгісіз'}</b><br><span style="color:#888">📞 ${x.ph||x.sellerPhone||''}</span>
-</div>
-<button class="bigbtn" onclick="window.open('https://wa.me/${x.ph}','_blank')">WhatsApp-қа жазу 📞</button>
+<h2>${x.n} ${x.booked?'<span style="color:#ff3b30;font-size:14px">• БРОНЬДА</span>':''}</h2>
+<div style="color:#b6ff00;font-weight:900;font-size:22px">${x.p} ₸</div>
+<div style="margin:10px 0"><span class="badge">${x.cat}</span><span class="badge">📍 ${x.city}</span><span class="badge">✨ ${x.cond}</span><span class="badge">🚚 ${x.delivery}</span><span class="badge">📅 ${x.date}</span></div>
+<p><b style="color:white">Сипаттама:</b><br>${x.desc||'Жоқ'}</p>
+<div style="background:#1a1a1a;padding:12px;border-radius:12px"><b>👤 ${x.seller}</b><br><span style="color:#888">📞 ${x.ph}</span></div>
+<button class="bigbtn" onclick="window.open('https://wa.me/${x.ph}','_blank')">WhatsApp 📞</button>
+<button class="bigbtn" style="background:${x.booked?'#2a2a2a':'#ffcc00'};color:${x.booked?'white':'black'}" onclick="toggleBook(${x.id})">${x.booked?'Броньды алу ❌':'Броньға қою 🔒'}</button>
+<div class="chatbox"><b>💬 Ішкі чат</b>${msgs}<div class="chatIn"><input id="chatInput" placeholder="Хабарлама жаз..."><button onclick="sendMsg(${x.id})">Жіберу</button></div></div>
 <button class="bigbtn" style="background:#2a2a2a;color:#ff6b6b" onclick="del(${x.id});closeModal()">Өшіру 🗑️</button>
 </div>`;
 document.getElementById('modal').classList.add('open');
@@ -133,18 +142,20 @@ function closeModal(){document.getElementById('modal').classList.remove('open');
 function show(){
 let q=document.getElementById('search').value.toLowerCase();
 let list=[...items].filter(x=>x.n.toLowerCase().includes(q));
-if(curCat=='fav') list=list.filter(x=>favs.includes(x.id));
-if(curCat=='cheap') list.sort((a,b)=>a.p-b.p);
-if(curCat=='exp') list.sort((a,b)=>b.p-a.p);
+if(curCat!='Барлығы') list=list.filter(x=>x.cat==curCat);
+if(curSort=='fav') list=list.filter(x=>favs.includes(x.id));
+if(curSort=='cheap') list.sort((a,b)=>a.p-b.p);
+if(curSort=='exp') list.sort((a,b)=>b.p-a.p);
 if(list.length==0){document.getElementById('list').innerHTML='<div class="empty">Әлі тауар жоқ.<br>Бірінші болып қос! 👇</div>';return;}
 document.getElementById('list').innerHTML='<div class="grid">'+list.map(x=>`
 <div class="card" onclick="openDetail(${x.id})">
+${x.booked?'<div class="booked">🔒 БРОНЬДА</div>':''}
 <button class="favbtn" onclick="toggleFav(event,${x.id})">${favs.includes(x.id)?'⭐':'🤍'}</button>
-${x.img?`<img src="${x.img}">`:`<div style="height:140px;background:#222;display:flex;align-items:center;justify-content:center;font-size:40px">📦</div>`}
-<div class="pad"><h3>${x.n}</h3><p>📍 ${x.city||''} • ${x.cond||''}</p><p>👤 ${x.seller||''}</p><div class="price">${x.p} ₸</div></div>
+${x.imgs&&x.imgs[0]?`<img src="${x.imgs[0]}">`:(x.img?`<img src="${x.img}">`:`<div style="height:140px;background:#222;display:flex;align-items:center;justify-content:center;font-size:40px">📦</div>`)}
+<div class="pad"><h3>${x.n}</h3><p>${x.cat} • 📍 ${x.city}</p><p>👤 ${x.seller} • 🚚 ${x.delivery}</p><div class="price">${x.p} ₸</div></div>
 </div>`).join('')+'</div>';
 }
-renderUser();show();
+renderUser();renderCats();show();
 </script>
 </body>
 </html>
