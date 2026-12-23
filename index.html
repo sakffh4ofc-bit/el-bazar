@@ -5,55 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EL BAZAR</title>
 <style>
-body{font-family:sans-serif;background:#f5f5f5;margin:0;padding:10px}
-h1{text-align:center;margin:10px 0}
-.top{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
-input,select,button{padding:10px;border-radius:10px;border:1px solid #ccc;font-size:15px}
-button{background:#25D366;color:white;border:none;font-weight:bold;cursor:pointer}
-.card{background:white;padding:10px;border-radius:12px;margin-bottom:10px}
-.card img{width:100%;border-radius:10px;max-height:220px;object-fit:cover}
-.row{display:flex;justify-content:space-between;gap:5px;margin-top:8px;flex-wrap:wrap}
-.del{background:#ff3b30}
-.fav{background:#ffcc00;color:black}
-.wa{background:#25D366}
+*{box-sizing:border-box}
+body{background:#0a0a0a;color:white;font-family:sans-serif;margin:0;padding:0 14px 90px}
+.top{position:sticky;top:0;background:#0a0a0a;padding:12px 0 8px;z-index:10}
+.logo{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:900;letter-spacing:1px}
+.logo span{color:#b6ff00}
+.logo small{font-size:11px;background:#b6ff00;color:black;padding:3px 7px;border-radius:20px;font-weight:800;margin-left:auto}
+.search{display:flex;gap:8px;margin:12px 0}
+.search input{flex:1;background:#1a1a1a;border:1px solid #2a2a2a;color:white;padding:13px;border-radius:12px;outline:none}
+.search button{background:#b6ff00;border:none;padding:0 16px;border-radius:12px;font-size:18px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:5px}
+.cats button{white-space:nowrap;background:#1a1a1a;color:#ccc;border:1px solid #2a2a2a;padding:8px 14px;border-radius:20px}
+.cats button.active{background:#b6ff00;color:black;font-weight:800}
+h2{font-size:18px;margin:14px 0 10px}
+h2 b{color:#b6ff00}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#151515;border:1px solid #222;border-radius:16px;overflow:hidden;padding-bottom:10px;position:relative}
+.card img{width:100%;height:140px;object-fit:cover}
+.card .pad{padding:8px 10px}
+.card h3{margin:0;font-size:14px}
+.card p{margin:4px 0;color:#888;font-size:12px}
+.price{color:#b6ff00;font-weight:900;font-size:15px}
+.favbtn{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);border:none;width:32px;height:32px;border-radius:50%;font-size:16px}
+.addbox{background:#151515;border:1px dashed #333;border-radius:16px;padding:12px;margin-top:14px}
+.addbox input{width:100%;background:#1a1a1a;border:1px solid #2a2a2a;color:white;padding:11px;border-radius:10px;margin-bottom:8px}
+.addbox button{width:100%;background:#b6ff00;color:black;padding:12px;border:none;border-radius:12px;font-weight:900;font-size:15px}
+.card .actions{display:flex;gap:5px;padding:0 10px;margin-top:6px}
+.card .actions button{flex:1;padding:7px;border-radius:8px;border:none;font-size:12px;font-weight:700}
+.wa{background:#b6ff00;color:black}
+.del{background:#2a2a2a;color:#ff6b6b}
+.empty{text-align:center;color:#777;padding:30px 0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #222;display:flex;justify-content:space-around;padding:12px 0;font-size:12px}
+.nav b{color:#b6ff00}
+select{background:#1a1a1a;color:white;border:1px solid #2a2a2a;padding:10px;border-radius:10px;width:100%;margin-bottom:8px}
 </style>
 </head>
 <body>
-<h1>EL BAZAR 🛍️</h1>
-
 <div class="top">
-<input id="search" placeholder="Іздеу..." oninput="show()" style="flex:1">
-<select id="sort" onchange="show()">
-<option value="new">Жаңасы бірінші</option>
-<option value="cheap">Арзаннан қымбатқа</option>
-<option value="exp">Қымбаттан арзанға</option>
-<option value="fav">Таңдаулы ғана ⭐</option>
-</select>
+<div class="logo">EL <span>BAZAR</span> <small>● ONLINE</small></div>
+<div class="search">
+<input id="search" placeholder="🔍 Тауар іздеу..." oninput="show()">
+<button onclick="show()">⌕</button>
+</div>
+<div class="cats" id="cats">
+<button class="active" onclick="setCat('all',this)">Барлығы</button>
+<button onclick="setCat('fav',this)">⭐ Таңдаулы</button>
+<button onclick="setCat('cheap',this)">Арзан</button>
+<button onclick="setCat('exp',this)">Қымбат</button>
+</div>
 </div>
 
-<div class="top">
-<input id="name" placeholder="Тауар аты" style="flex:1">
-<input id="price" type="number" placeholder="Бағасы ₸" style="flex:1">
-</div>
-<div class="top">
-<input id="phone" placeholder="WhatsApp нөмір 8707..." style="flex:1">
-<input id="photo" type="file" accept="image/*" style="flex:1">
-</div>
-<div class="top">
-<button onclick="add()" style="width:100%">+ Тауар қосу</button>
-</div>
-
+<h2>Жаңа <b>тауарлар</b></h2>
 <div id="list"></div>
+
+<div class="addbox">
+<h3 style="margin:0 0 10px">+ Тауар қосу</h3>
+<input id="name" placeholder="Тауар аты">
+<input id="price" type="number" placeholder="Бағасы ₸">
+<input id="phone" placeholder="WhatsApp 8707...">
+<input id="photo" type="file" accept="image/*">
+<button onclick="add()">САТУҒА ҚОЮ 🚀</button>
+</div>
+
+<div class="nav"><span><b>🏠 Басты</b></span><span>⭐ Таңдаулы</span><span>💬 Чат</span><span>👤 Профиль</span></div>
 
 <script>
 let items=JSON.parse(localStorage.getItem('bazar_taza')||'[]');
 let favs=JSON.parse(localStorage.getItem('favs_taza')||'[]');
-
-function save(){
-localStorage.setItem('bazar_taza',JSON.stringify(items));
-localStorage.setItem('favs_taza',JSON.stringify(favs));
-}
-
+let curCat='all';
+function save(){localStorage.setItem('bazar_taza',JSON.stringify(items));localStorage.setItem('favs_taza',JSON.stringify(favs));}
+function setCat(c,el){curCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));el.classList.add('active');show();}
 function add(){
 let n=document.getElementById('name').value;
 let p=document.getElementById('price').value;
@@ -61,50 +82,27 @@ let ph=document.getElementById('phone').value;
 let f=document.getElementById('photo').files[0];
 if(!n||!p) return alert('Аты мен бағасын жаз!');
 let r=new FileReader();
-r.onload=e=>{
-items.unshift({n,p,ph,img:e.target.result,id:Date.now()});
-save();show();
-document.getElementById('name').value='';
-document.getElementById('price').value='';
-document.getElementById('phone').value='';
-};
-if(f) r.readAsDataURL(f);
-else {items.unshift({n,p,ph,img:'',id:Date.now()});save();show();}
+r.onload=e=>{items.unshift({n,p,ph,img:e.target.result,id:Date.now()});save();show();document.getElementById('name').value='';document.getElementById('price').value='';document.getElementById('phone').value='';};
+if(f) r.readAsDataURL(f); else {items.unshift({n,p,ph,img:'',id:Date.now()});save();show();}
 }
-
-function del(id){
-if(confirm('Өшіресің бе?')){
-items=items.filter(x=>x.id!=id);
-save();show();
-}
-}
-
-function toggleFav(id){
-if(favs.includes(id)) favs=favs.filter(x=>x!=id);
-else favs.push(id);
-save();show();
-}
-
+function del(id){if(confirm('Өшіресің бе?')){items=items.filter(x=>x.id!=id);save();show();}}
+function toggleFav(id){if(favs.includes(id)) favs=favs.filter(x=>x!=id); else favs.push(id); save();show();}
 function show(){
 let q=document.getElementById('search').value.toLowerCase();
-let s=document.getElementById('sort').value;
 let list=[...items].filter(x=>x.n.toLowerCase().includes(q));
-if(s=='cheap') list.sort((a,b)=>a.p-b.p);
-if(s=='exp') list.sort((a,b)=>b.p-a.p);
-if(s=='fav') list=list.filter(x=>favs.includes(x.id));
-if(list.length==0){
-document.getElementById('list').innerHTML='<p style="text-align:center">Әлі тауар жоқ. Бірінші болып қос! 👆</p>';
-return;
-}
-document.getElementById('list').innerHTML=list.map(x=>`
+if(curCat=='fav') list=list.filter(x=>favs.includes(x.id));
+if(curCat=='cheap') list.sort((a,b)=>a.p-b.p);
+if(curCat=='exp') list.sort((a,b)=>b.p-a.p);
+if(list.length==0){document.getElementById('list').innerHTML='<div class="empty">Әлі тауар жоқ.<br>Бірінші болып қос! 👇</div>';return;}
+document.getElementById('list').innerHTML='<div class="grid">'+list.map(x=>`
 <div class="card">
-${x.img?`<img src="${x.img}">`:''}
-<h3>${x.n}</h3><b>${x.p} ₸</b>
-<div class="row">
-<button class="fav" onclick="toggleFav(${x.id})">${favs.includes(x.id)?'⭐ Таңдаулыда':'☆ Таңдаулыға'}</button>
-<button class="wa" onclick="window.open('https://wa.me/${x.ph}','_blank')">WhatsApp 📞</button>
-<button class="del" onclick="del(${x.id})">Өшіру 🗑️</button>
-</div></div>`).join('');
+<button class="favbtn" onclick="toggleFav(${x.id})">${favs.includes(x.id)?'⭐':'🤍'}</button>
+${x.img?`<img src="${x.img}">`:`<div style="height:140px;background:#222;display:flex;align-items:center;justify-content:center;font-size:40px">📦</div>`}
+<div class="pad"><h3>${x.n}</h3><p>${x.ph||''}</p><div class="price">${x.p} ₸</div></div>
+<div class="actions">
+<button class="wa" onclick="window.open('https://wa.me/${x.ph}','_blank')">WhatsApp</button>
+<button class="del" onclick="del(${x.id})">🗑️</button>
+</div></div>`).join('')+'</div>';
 }
 show();
 </script>
