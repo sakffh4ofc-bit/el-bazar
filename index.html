@@ -3,86 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EL BAZAR 🇰🇿 | Қазақстан Маркетплейсі</title>
+<title>EL BAZAR</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#FFF8E1}
-.header{background:#FFD500;padding:14px;text-align:center;position:sticky;top:0;z-index:99;box-shadow:0 3px 10px rgba(0,0,0,.15);border-bottom:4px solid #111}
-.header h1{font-size:32px;font-weight:900}
-.header h1 span{color:#fff;text-shadow:2px 2px 0 #000}
-.header p{font-size:13px;font-weight:700}
-.search-box{padding:12px}
-.search-box input{width:100%;padding:14px;border:3px solid #111;border-radius:14px;font-size:16px;outline:none}
-.cities{display:flex;gap:8px;overflow-x:auto;padding:0 12px 10px}
-.cities button{white-space:nowrap;padding:9px 16px;border:2px solid #111;border-radius:20px;background:#fff;font-weight:700}
-.cities button.active{background:#111;color:#FFD500}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 12px 12px}
-.cat{background:#fff;border:2px solid #111;border-radius:14px;padding:12px 4px;text-align:center}
-.cat span{font-size:26px;display:block}.cat b{font-size:12px}.cat.active{background:#FFD500}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 100px}
-.card{background:#fff;border:2px solid #111;border-radius:16px;overflow:hidden}
-.card img{width:100%;height:150px;object-fit:cover}
-.card-body{padding:10px}
-.price{background:#FFD500;padding:3px 9px;border-radius:8px;font-weight:900}
-.card-body h3{font-size:14px;margin:6px 0}.card-body p{font-size:12px;color:#666}
-.add-btn{position:fixed;bottom:20px;left:16px;right:16px;background:#111;color:#FFD500;border:none;padding:16px;border-radius:16px;font-size:18px;font-weight:900;z-index:99}
-.inp{width:100%;padding:12px;margin-bottom:10px;border:2px solid #111;border-radius:10px;font-size:15px}
+body{font-family:sans-serif;background:#f5f5f5;margin:0;padding:10px}
+h1{text-align:center}
+.top{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+input,select,button{padding:10px;border-radius:10px;border:1px solid #ccc}
+button{background:#25D366;color:white;border:none;font-weight:bold}
+.card{background:white;padding:10px;border-radius:12px;margin-bottom:10px}
+.card img{width:100%;border-radius:10px;max-height:220px;object-fit:cover}
+.row{display:flex;justify-content:space-between;gap:5px;margin-top:5px}
+.del{background:#ff3b30}.fav{background:#ffcc00;color:black}
 </style>
 </head>
 <body>
-<div class="header"><div>◆ ◇ ◆ ◇ ◆</div><h1>EL <span>BAZAR</span> 🇰🇿</h1><p>БҮКІЛ ҚАЗАҚСТАН • САТ • САТЫП АЛ</p></div>
-<div class="search-box"><input id="search" placeholder="🔍 Іздеу... iPhone, көлік, үй..."></div>
-<div class="cities" id="cities"></div>
-<div class="cats" id="cats"></div>
-<div class="grid" id="grid"></div>
-<button class="add-btn" onclick="addItem()">+ ХАБАРЛАНДЫРУ БЕРУ</button>
-
-<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;align-items:center;justify-content:center;padding:16px">
-<div style="background:#fff;width:100%;max-width:400px;border-radius:20px;padding:20px;border:3px solid #111;max-height:90vh;overflow:auto">
-<h2 style="text-align:center">+ Тауар қосу 📸</h2><br>
-<input id="f-name" class="inp" placeholder="Тауар аты: iPhone 13">
-<input id="f-price" class="inp" placeholder="Бағасы: 350000" type="number">
-<select id="f-city" class="inp"><option>Атырау</option><option>Алматы</option><option>Астана</option><option>Шымкент</option><option>Ақтау</option><option>Ақтөбе</option><option>Қарағанды</option></select>
-<select id="f-cat" class="inp"><option>Телефон</option><option>Көлік</option><option>Үй</option><option>Киім</option><option>Техника</option><option>Жиһаз</option><option>Жануар</option><option>Спорт</option></select>
-<label style="display:block;background:#FFF8E1;padding:12px;border:2px dashed #111;border-radius:10px;text-align:center;margin-bottom:10px">📸 Фото таңдау<input id="f-img" type="file" accept="image/*" style="display:none"></label>
-<input id="f-phone" class="inp" placeholder="WhatsApp: 87771234567">
-<button onclick="saveItem()" style="width:100%;padding:14px;background:#FFD500;border:2px solid #111;border-radius:12px;font-weight:900;font-size:16px">ЖАРИЯЛАУ ✅</button>
-<button onclick="closeModal()" style="width:100%;padding:10px;background:none;border:none">Жабу ❌</button>
+<h1>EL BAZAR 🛍️</h1>
+<div class="top">
+<input id="search" placeholder="Іздеу..." oninput="show()">
+<select id="sort" onchange="show()">
+<option value="new">Жаңасы бірінші</option>
+<option value="cheap">Арзаннан қымбатқа</option>
+<option value="exp">Қымбаттан арзанға</option>
+<option value="fav">Таңдаулы ғана ⭐</option>
+</select>
 </div>
+<div class="top">
+<input id="name" placeholder="Тауар аты">
+<input id="price" type="number" placeholder="Бағасы">
+<input id="phone" placeholder="WhatsApp нөмір">
+<input id="photo" type="file" accept="image/*">
+<button onclick="add()">+ Қосу</button>
 </div>
-
+<div id="list"></div>
 <script>
-const cities=["Барлық 🇰🇿","Атырау","Алматы","Астана","Шымкент","Ақтау","Ақтөбе","Қарағанды"];
-const cats=[["📱","Телефон"],["🚗","Көлік"],["🏠","Үй"],["👕","Киім"],["💻","Техника"],["🛋️","Жиһаз"],["🐶","Жануар"],["⚽","Спорт"]];
-let selCity="Барлық 🇰🇿", selCat="Барлығы";
-let items=[
-{name:"iPhone 13 Pro",price:"350 000 ₸",city:"Атырау",cat:"Телефон",img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400"},
-{name:"Toyota Camry 2020",price:"12 500 000 ₸",city:"Алматы",cat:"Көлік",img:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=400"},
-{name:"2-бөлмелі пәтер",price:"18 000 000 ₸",city:"Астана",cat:"Үй",img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400"},
-{name:"Nike кроссовка",price:"35 000 ₸",city:"Шымкент",cat:"Киім",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"},
-{name:"MacBook Air M1",price:"420 000 ₸",city:"Атырау",cat:"Техника",img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400"},
-{name:"Диван",price:"150 000 ₸",city:"Ақтау",cat:"Жиһаз",img:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400"},
-];
-let saved=JSON.parse(localStorage.getItem('elbazar')||'[]');
-saved.forEach(s=>items.unshift(s));
-function renderAll(){
-document.getElementById('cities').innerHTML=cities.map(c=>`<button class="${c==selCity?'active':''}" onclick="selCity='${c}';renderAll()">${c}</button>`).join('');
-document.getElementById('cats').innerHTML=`<div class="cat ${selCat=='Барлығы'?'active':''}" onclick="selCat='Барлығы';renderAll()"><span>✨</span><b>Барлығы</b></div>`+cats.map(c=>`<div class="cat ${c[1]==selCat?'active':''}" onclick="selCat='${c[1]}';renderAll()"><span>${c[0]}</span><b>${c[1]}</b></div>`).join('');
-let q=document.getElementById('search').value.toLowerCase();
-let f=items.filter(i=>(selCity=="Барлық 🇰🇿"||i.city==selCity)&&(selCat=="Барлығы"||i.cat==selCat)&&i.name.toLowerCase().includes(q));
-document.getElementById('grid').innerHTML=f.map(i=>`<div class="card" onclick="alert('📞 ${i.phone||'WhatsApp-қа жаз'}')"><img src="${i.img}"><div class="card-body"><span class="price">${i.price}</span><h3>${i.name}</h3><p>📍 ${i.city} • ${i.cat}</p></div></div>`).join('')||'<p style="padding:20px">Табылмады 😢</p>';
+let items=JSON.parse(localStorage.getItem('bazar')||'[]');
+let favs=JSON.parse(localStorage.getItem('favs')||'[]');
+function save(){localStorage.setItem('bazar',JSON.stringify(items));localStorage.setItem('favs',JSON.stringify(favs));}
+function add(){
+let n=name.value, p=price.value, ph=phone.value, f=photo.files[0];
+if(!n||!p) return alert('Аты мен бағасын жаз!');
+let r=new FileReader();
+r.onload=e=>{
+items.unshift({n,p,ph,img:e.target.result,id:Date.now()});
+save();show();name.value='';price.value='';phone.value='';
+};
+if(f) r.readAsDataURL(f); else {items.unshift({n,p,ph,img:'',id:Date.now()});save();show();}
 }
-document.getElementById('search').oninput=renderAll;
-function addItem(){document.getElementById('modal').style.display='flex'}
-function closeModal(){document.getElementById('modal').style.display='none'}
-function saveItem(){
-let n=document.getElementById('f-name').value;let p=document.getElementById('f-price').value;
-if(!n||!p){alert('Аты мен бағасын жаз!');return}
-let file=document.getElementById('f-img').files[0];
-let done=(img)=>{let obj={name:n,price:Number(p).toLocaleString()+' ₸',city:document.getElementById('f-city').value,cat:document.getElementById('f-cat').value,img:img,phone:document.getElementById('f-phone').value};items.unshift(obj);saved.unshift(obj);localStorage.setItem('elbazar',JSON.stringify(saved));renderAll();closeModal();alert('Тауарың жарияланды! 🎉')};
-if(file){let r=new FileReader();r.onload=e=>done(e.target.result);r.readAsDataURL(file)}else{done('https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400')}
+function del(id){if(confirm('Өшіресің бе?')){items=items.filter(x=>x.id!=id);save();show();}}
+function toggleFav(id){if(favs.includes(id)) favs=favs.filter(x=>x!=id); else favs.push(id); save();show();}
+function show(){
+let q=search.value.toLowerCase();
+let s=sort.value;
+let list=[...items].filter(x=>x.n.toLowerCase().includes(q));
+if(s=='cheap') list.sort((a,b)=>a.p-b.p);
+if(s=='exp') list.sort((a,b)=>b.p-a.p);
+if(s=='fav') list=list.filter(x=>favs.includes(x.id));
+if(list.length==0){document.getElementById('list').innerHTML='<p style="text-align:center">Әлі тауар жоқ. Бірінші болып қос! 👆</p>';return;}
+document.getElementById('list').innerHTML=list.map(x=>`
+<div class="card">
+${x.img?`<img src="${x.img}">`:''}
+<h3>${x.n}</h3><b>${x.p} ₸</b>
+<div class="row">
+<button class="fav" onclick="toggleFav(${x.id})">${favs.includes(x.id)?'⭐ Таңдаулыда':'☆ Таңдаулыға'}</button>
+<button onclick="window.open('https://wa.me/${x.ph}','_blank')">WhatsApp 📞</button>
+<button class="del" onclick="del(${x.id})">Өшіру 🗑️</button>
+</div></div>`).join('');
 }
-renderAll();
+show();
 </script>
 </body>
 </html>
